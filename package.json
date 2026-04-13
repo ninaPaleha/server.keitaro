@@ -1,0 +1,39 @@
+{
+  "name": "keitaro-meta-capi-bridge",
+  "version": "1.0.0",
+  "description": "Production-ready bridge for Keitaro S2S postback/webhook to Meta Conversions API",
+  "main": "dist/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "start:server": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.9.1",
+    "bullmq": "^5.58.5",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.6.1",
+    "pino": "^9.8.0",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^4.17.23",
+    "@types/node": "^22.15.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  }
+}

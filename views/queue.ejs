@@ -1,0 +1,41 @@
+<%- include("partials/header", { title, currentPath, adminUser, csrfToken }) %>
+
+<div class="card">
+  <h2>Queue / Delivery Status</h2>
+  <div class="stats">
+    <div class="stat"><div class="label">Queued</div><div class="value"><%= statuses.queued %></div></div>
+    <div class="stat"><div class="label">Processing</div><div class="value"><%= statuses.processing %></div></div>
+    <div class="stat"><div class="label">Sent</div><div class="value"><%= statuses.sent %></div></div>
+    <div class="stat"><div class="label">Failed</div><div class="value"><%= statuses.failed %></div></div>
+    <div class="stat"><div class="label">Duplicate</div><div class="value"><%= statuses.duplicate %></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Recent Failed Events</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Event</th>
+        <th>Event ID</th>
+        <th>Error</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td colspan="4" class="muted">No failed events.</td></tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <td><%= row.created_at %></td>
+          <td><%= row.event_name %></td>
+          <td><code><%= row.event_id %></code></td>
+          <td><%= row.error_text || "-" %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include("partials/footer") %>

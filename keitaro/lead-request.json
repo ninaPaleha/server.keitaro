@@ -1,0 +1,15 @@
+{
+  "pixel_id": "{campaign.pixel_id}",
+  "access_token": "{campaign.access_token}",
+  "event_name": "Lead",
+  "event_id": "{subid}:lead",
+  "event_time": {timestamp},
+  "value": 0,
+  "currency": "USD",
+  "fbp": "{fbp}",
+  "fbc": "{fbc}",
+  "ip": "{ip}",
+  "user_agent": "{user_agent}",
+  "event_source_url": "{landing_url}",
+  "test_event_code": "{campaign.test_event_code}"
+}

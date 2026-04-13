@@ -1,0 +1,9 @@
+<%- include("partials/header", { title, currentPath, adminUser, csrfToken }) %>
+
+<div class="card">
+  <h2>Last <%= lines.length %> lines from log</h2>
+  <p class="muted">File: <code><%= logFilePath %></code></p>
+  <div class="pre-log"><%= lines.join("\n") %></div>
+</div>
+
+<%- include("partials/footer") %>

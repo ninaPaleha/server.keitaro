@@ -1,0 +1,27 @@
+<%- include("partials/header", { title, currentPath, adminUser, csrfToken }) %>
+
+<div class="card">
+  <h2>Last 24 Hours</h2>
+  <div class="stats">
+    <div class="stat"><div class="label">Lead</div><div class="value"><%= dashboard.lead %></div></div>
+    <div class="stat"><div class="label">Purchase</div><div class="value"><%= dashboard.purchase %></div></div>
+    <div class="stat"><div class="label">Sent</div><div class="value"><%= dashboard.sent %></div></div>
+    <div class="stat"><div class="label">Queued/Processing</div><div class="value"><%= dashboard.queued %></div></div>
+    <div class="stat"><div class="label">Failed</div><div class="value"><%= dashboard.failed %></div></div>
+    <div class="stat"><div class="label">Duplicate</div><div class="value"><%= dashboard.duplicate %></div></div>
+    <div class="stat"><div class="label">Whitelist IPs</div><div class="value"><%= whitelistCount %></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>All Time Status</h2>
+  <div class="stats">
+    <div class="stat"><div class="label">Queued</div><div class="value"><%= statuses.queued %></div></div>
+    <div class="stat"><div class="label">Processing</div><div class="value"><%= statuses.processing %></div></div>
+    <div class="stat"><div class="label">Sent</div><div class="value"><%= statuses.sent %></div></div>
+    <div class="stat"><div class="label">Failed</div><div class="value"><%= statuses.failed %></div></div>
+    <div class="stat"><div class="label">Duplicate</div><div class="value"><%= statuses.duplicate %></div></div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

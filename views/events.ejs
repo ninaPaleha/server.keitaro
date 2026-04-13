@@ -1,0 +1,97 @@
+<%- include("partials/header", { title, currentPath, adminUser, csrfToken }) %>
+
+<div class="card">
+  <h2>Filter Events</h2>
+  <form method="get" action="/admin/events">
+    <div class="form-grid">
+      <div>
+        <label>Event</label>
+        <select name="event_name">
+          <option value="">All</option>
+          <option value="Lead" <%= filters.eventName === "Lead" ? "selected" : "" %>>Lead</option>
+          <option value="Purchase" <%= filters.eventName === "Purchase" ? "selected" : "" %>>Purchase</option>
+        </select>
+      </div>
+      <div>
+        <label>Status</label>
+        <select name="status">
+          <option value="">All</option>
+          <% ["queued","processing","sent","failed","duplicate"].forEach((s) => { %>
+            <option value="<%= s %>" <%= filters.status === s ? "selected" : "" %>><%= s %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div>
+        <label>Date From</label>
+        <input type="date" name="date_from" value="<%= filters.dateFrom || "" %>" />
+      </div>
+      <div>
+        <label>Date To</label>
+        <input type="date" name="date_to" value="<%= filters.dateTo || "" %>" />
+      </div>
+      <div>
+        <label>Per Page</label>
+        <input type="number" min="1" max="100" name="per_page" value="<%= perPage %>" />
+      </div>
+      <div style="align-self:end;">
+        <button type="submit">Apply</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Events (<%= total %>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Event</th>
+        <th>Event ID</th>
+        <th>Pixel ID</th>
+        <th>Status</th>
+        <th>Meta Result</th>
+        <th>Source IP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td colspan="7" class="muted">No events found.</td></tr>
+      <% } %>
+      <% rows.forEach((row) => { %>
+        <tr>
+          <td><%= row.created_at %></td>
+          <td><%= row.event_name %></td>
+          <td><code><%= row.event_id %></code></td>
+          <td><code><%= maskSecret(row.pixel_id, 4, 4) %></code></td>
+          <td><%= row.status %></td>
+          <td>
+            <% if (row.status === "sent") { %>
+              <div>HTTP <%= row.fb_status_code || "-" %></div>
+              <div class="muted"><%= row.fb_response || "-" %></div>
+            <% } else { %>
+              <div class="muted"><%= row.error_text || "-" %></div>
+            <% } %>
+          </td>
+          <td><code><%= row.source_ip %></code></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <div>
+      <% if (prevPage) { %>
+        <a href="<%= prevPage %>">← Previous</a>
+      <% } %>
+    </div>
+    <div>Page <%= page %> / <%= totalPages %></div>
+    <div>
+      <% if (nextPage) { %>
+        <a href="<%= nextPage %>">Next →</a>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

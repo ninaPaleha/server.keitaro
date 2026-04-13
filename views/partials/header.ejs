@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %> - CAPI Bridge Admin</title>
+    <link rel="stylesheet" href="/public/admin.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <h1>CAPI Bridge Admin</h1>
+        <% if (typeof adminUser !== "undefined" && adminUser) { %>
+          <div>
+            <div class="muted">Logged in as <strong><%= adminUser %></strong></div>
+            <nav class="nav" style="margin-top:8px;">
+              <a href="/admin" class="<%= currentPath === '/' ? 'active' : '' %>">Dashboard</a>
+              <a href="/admin/whitelist" class="<%= currentPath === '/whitelist' ? 'active' : '' %>">IP Whitelist</a>
+              <a href="/admin/events" class="<%= currentPath === '/events' ? 'active' : '' %>">Events</a>
+              <a href="/admin/queue" class="<%= currentPath === '/queue' ? 'active' : '' %>">Queue</a>
+              <a href="/admin/logs" class="<%= currentPath === '/logs' ? 'active' : '' %>">Logs</a>
+            </nav>
+          </div>
+          <form method="post" action="/admin/logout" style="min-width:120px;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button type="submit">Logout</button>
+          </form>
+        <% } %>
+      </header>
